@@ -1,0 +1,50 @@
+.CardGe{
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  margin: 20px 0;
+  padding: 20px;
+  border: 1px solid var(--neutral-05);
+  border-radius: 2em;
+  background: linear-gradient(var(--background-color-02) 0%, var(--background-color-01)100%);
+
+  .image {
+    margin: 0 40px 0 0;
+  }
+
+  .CardData{
+    margin: auto 0;
+
+    .Title {
+      font-size: 2rem;
+      color: var(--neutral-01);
+      margin-bottom: 10px;
+    }
+    .description {
+      font-size: 1.2rem;
+      color: var(--neutral-02);
+    }
+  }
+}
+
+@media (max-width: 1440px) {
+  .CardGe {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+    .image {
+      margin: auto;
+      width: 100%;
+    }
+
+    .CardData{
+      margin: 40px auto;
+      .Title {
+        text-align: center;
+        margin: 0;
+      }
+      .description {
+        text-align: center;
+        margin: 20px;
+      }
+    }
+  } 
+}

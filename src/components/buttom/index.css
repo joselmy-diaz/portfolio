@@ -1,0 +1,35 @@
+
+
+.buttom1{
+  background-color: var(--dt-purple);
+  color: var(--dt-gray-light);
+  border-radius: 2em;
+}
+.buttom1::before{
+  background-color: var(--purple);
+}
+
+
+
+.buttom2 {
+  display: flex;
+  justify-content: center;
+  padding: 10px 15px;
+  background-color: #00000000;
+  border: 2px solid var(--neutral-03);
+  border-radius: 2em;
+
+  img {
+    height: 100%;
+    margin-right: 5px;
+  }
+  .BText {
+    display: block;
+    color: var(--neutral-07);
+    font-size: 1rem;
+  }
+}
+
+.buttom2::before{
+  background-color: var(--purple);
+}

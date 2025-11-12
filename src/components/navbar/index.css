@@ -1,0 +1,37 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  background: var(--background-color-03);
+  color: var(--neutral-01);
+  padding: 1rem 1.5rem;
+  box-shadow: 0 2px 6px var(--background-color-02);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 0.7s ease-in-out;
+  .menu {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+}
+
+.navbar.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.navbar a {
+  color: var(--neutral-01);
+  text-decoration: none;
+  margin-left: 1.5rem;
+  transition: color 0.3s;
+}
+
+.navbar a:hover {
+  color: var(neutral-02);
+}

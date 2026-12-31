@@ -1,0 +1,194 @@
+{
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "home": {
+    "title": "Web Developer",
+    "description": "I create carefully designed websites with tools I have built myself. In several languages.",
+    "about_title": "How I work",
+    "about": "I am Joselmy Díaz. What sets me apart is that I don't start from a template: I have my own programming language and my own interface system, and I build websites with them. I also use Claude, an artificial intelligence, as an assistant. The design, the decisions and the final review are mine.",
+    "skills_title": "I also work with",
+    "skills": "Other technologies and tools I use in my projects.",
+    "hello": "Available for new projects",
+    "see": "See projects",
+    "talk": "Let's talk",
+    "tools": "Tools I work with",
+    "values": [
+      {
+        "icon": "wrench",
+        "title": "My own tools",
+        "text": "I know what I use from the inside, so I can adapt it to what your project needs."
+      },
+      {
+        "icon": "image",
+        "title": "Visual quality",
+        "text": "I take care of the colors, the spacing, the animations and how it looks on every screen."
+      },
+      {
+        "icon": "bolt",
+        "title": "Claude as an assistant",
+        "text": "I rely on AI to move faster and spend more time on the result."
+      }
+    ],
+    "featured": "Featured projects",
+    "all_projects": "All projects",
+    "posts": "From the blog",
+    "all_posts": "All articles",
+    "services_title": "Services and prices",
+    "services": "Two options with clear prices, in US dollars. Both include versions in several languages.",
+    "own_title": "My tools",
+    "own": "I created them and I do my work with them. This very page is built with Kintsugi and Trama.",
+    "own_tools": [
+      {
+        "icon": "code",
+        "title": "Kintsugi",
+        "text": "A programming language with its own virtual machine, for desktop programs and for the web."
+      },
+      {
+        "icon": "panel",
+        "title": "Trama",
+        "text": "The system I design interfaces with, for the desktop and the browser."
+      },
+      {
+        "icon": "globe",
+        "title": "Kintsugi on the web",
+        "text": "Takes Kintsugi programs to the browser, with its own server."
+      },
+      {
+        "icon": "star",
+        "title": "Karakuri",
+        "text": "A 2D game engine for the desktop and the browser."
+      }
+    ]
+  },
+  "projects": {
+    "title": "My Projects",
+    "text": "Websites built with my own tools",
+    "featured": "Featured projects",
+    "others": "Other projects",
+    "code": "View code",
+    "demo": "Visit the website"
+  },
+  "call": {
+    "title": "Shall we build your website?",
+    "text": "Tell me what you need and I'll tell you which of the two options suits you.",
+    "button": "Let's talk"
+  },
+  "blog": {
+    "title": "Blog",
+    "text": "Articles by Joselmy Díaz",
+    "read": "Read",
+    "back": "All articles",
+    "language": "This article is only available in Spanish",
+    "more": "Keep reading",
+    "empty_title": "Coming soon",
+    "empty": "I am preparing the first articles."
+  },
+  "contact": {
+    "title": "Contact",
+    "text": "Have a project in mind? Let's talk!",
+    "form": "Send me a message",
+    "name": "Name",
+    "name_hint": "Your full name",
+    "email": "Email",
+    "email_hint": "you@email.com",
+    "subject": "Subject",
+    "subject_hint": "What would you like to talk about?",
+    "message": "Message",
+    "message_hint": "Tell me about your project...",
+    "send": "Send message",
+    "missing": "Fill in all four fields",
+    "data": "Contact information",
+    "site": "Website",
+    "available": "Availability",
+    "available_text": "I am currently available for new projects. I reply to every message within 24-48 hours.",
+    "available_time": "Response time: 1-2 days",
+    "services_title": "Services"
+  },
+  "electrician": {
+    "title": "Electrician",
+    "description": "I am Joselmy Díaz, a qualified electrician authorized to work in New York City. I provide safe, reliable, and high-quality electrical services.",
+    "about_title": "About Me",
+    "about": "I am a qualified electrician authorized to work in New York City, committed to providing safe, reliable, and professional electrical services. I specialize in residential and commercial electrical installations, maintenance, and repairs while following industry safety standards. My goal is to deliver efficient solutions tailored to each customer's needs with clean, punctual, and dependable workmanship.",
+    "skills_title": "Services",
+    "place": "New York City",
+    "services": [
+      {
+        "icon": "home",
+        "text": "Electrical installations"
+      },
+      {
+        "icon": "wrench",
+        "text": "Troubleshooting and repairs"
+      },
+      {
+        "icon": "switch",
+        "text": "Switch and outlet replacement"
+      },
+      {
+        "icon": "bulb",
+        "text": "Indoor and outdoor lighting"
+      },
+      {
+        "icon": "panel",
+        "text": "Electrical panels"
+      },
+      {
+        "icon": "fan",
+        "text": "Ceiling fan installation"
+      },
+      {
+        "icon": "shield",
+        "text": "Preventive maintenance"
+      },
+      {
+        "icon": "bolt",
+        "text": "Solutions for homes and small businesses"
+      }
+    ]
+  },
+  "missing": {
+    "title": "404",
+    "text": "This page does not exist",
+    "button": "Back to home"
+  },
+  "footer": {
+    "role": "Web developer",
+    "networks": "Social networks",
+    "mail": "Email",
+    "rights": "© 2026 Joselmy Díaz. All rights reserved. Developed by JD Development"
+  },
+  "services": [
+    {
+      "id": "static",
+      "icon": "image",
+      "title": "Static website",
+      "price": "60",
+      "text": "To present your business, your work or an event with a clear, attractive page that is easy to browse.",
+      "button": "I want a static website",
+      "points": [
+        "Visual design made for you",
+        "Adapted to phones and computers",
+        "Versions in several languages",
+        "Fast loading"
+      ]
+    },
+    {
+      "id": "dynamic",
+      "icon": "table",
+      "title": "Dynamic website or management system",
+      "price": "200",
+      "text": "To work with data: customers, products, appointments or whatever your business handles.",
+      "button": "I want a dynamic website",
+      "points": [
+        "Visual design made for you",
+        "Adapted to phones and computers",
+        "Versions in several languages",
+        "User accounts and saved data"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+// Contacto. El formulario no necesita servidor: abre un correo ya escrito.
+!# import "trama"
+!# import "http"
+!# import "../components/ui.pz" in ui
+!# export Contact, ask
+
+const MAIL = "joselmydiaz31@gmail.com";
+const DATA = [
+    {icon: "assets/ui/mail.svg", name: "Email", text: MAIL, url: "mailto:" + MAIL},
+    {icon: "assets/ui/globe.svg", name: "Web", text: "jdev.do", url: "https://jdev.do"},
+    {icon: "assets/icons/github.svg", name: "GitHub", text: "joselmy-diaz", url: "https://github.com/joselmy-diaz"},
+    {icon: "assets/icons/linkedin.svg", name: "LinkedIn", text: "joselmy-diaz-69808529b", url: "https://www.linkedin.com/in/joselmy-diaz-69808529b/"},
+];
+
+var form = {name: "", email: "", subject: "", message: ""};
+var email_ok = false;
+
+// Abre el contacto con el asunto ya escrito: lo usan los precios de la portada.
+function ask(language, subject) {
+    form.subject = subject;
+    trama.go([language, "contact"]);
+}
+
+function ready() {
+    return email_ok && form.name.trim() != "" && form.subject.trim() != "" && form.message.trim() != "";
+}
+
+function mail_link() {
+    var body = form.message + "\n\n" + form.name + "\n" + form.email;
+    return "mailto:" + MAIL + "?" + http.query({subject: form.subject, body: body}).replaceAll("+", "%20");
+}
+
+var field = "w-full px-4 py-3 bg-canvas/70 border rounded-xl focus:border-primary";
+
+function Form({t}) {
+    return <column h-auto p-7 gap-3 bg-surface/85 border rounded-3xl md:w-[560]>
+        <text as="h2" pb-2 text-2xl font-semibold>{t.form}</text>
+        <text text-sm text-muted>{t.name}</text>
+        <input id="name" class={field} bind={form.name} placeholder={t.name_hint}/>
+        <text text-sm text-muted>{t.email}</text>
+        <input id="email" type="email" class={field} bind={form.email} onChange={e => { email_ok = e.valid && e.value != ""; }} placeholder={t.email_hint}/>
+        <text text-sm text-muted>{t.subject}</text>
+        <input id="subject" class={field} bind={form.subject} placeholder={t.subject_hint}/>
+        <text text-sm text-muted>{t.message}</text>
+        <textarea id="message" class={field} bind={form.message} placeholder={t.message_hint} h-40/>
+        {ready() ? <text id="send" href={mail_link()} w-full py-3 text-center font-semibold text-canvas bg-primary rounded-full shadow-lg shadow-primary/50 enter-pop>{t.send}</text>
+                 : <text w-full py-3 text-center text-muted border rounded-full>{t.missing}</text>}
+    </column>;
+}
+
+function Contact({t, language}) {
+    var c = t.contact;
+    return <ui.Page>
+        <ui.Title title={c.title} text={c.text}/>
+        <column h-auto gap-6 md:flex-row>
+            <Form t={c}/>
+            <column h-auto gap-5>
+                <ui.Card>
+                    <text as="h3" text-xl font-semibold>{c.data}</text>
+                    {DATA.map(d => <row h-auto gap-3 items-center href={d.url}>
+                        <row w-11 h-11 center bg-secondary border rounded-xl><image src={d.icon} width={22} height={22}/></row>
+                        <column h-auto gap-1><text text-xs text-muted>{d.name}</text><text text-accent>{d.text}</text></column>
+                    </row>)}
+                </ui.Card>
+                <ui.Card>
+                    <row h-auto gap-3 items-center><rect size-3 bg-success rounded-full animate-pulse/><text as="h3" text-xl font-semibold>{c.available}</text></row>
+                    <text as="p" w-full text-muted>{c.available_text}</text>
+                    <text text-sm text-success>{c.available_time}</text>
+                </ui.Card>
+                <ui.Card>
+                    <text as="h3" text-xl font-semibold>{c.services_title}</text>
+                    {t.services.map(s => <row h-auto gap-3 items-center><image src="assets/ui/check.svg" width={18} height={18}/><text w-full text-muted>{s.title}</text><text w-auto font-semibold text-accent>{"$" + s.price}</text></row>)}
+                </ui.Card>
+            </column>
+        </column>
+    </ui.Page>;
+}

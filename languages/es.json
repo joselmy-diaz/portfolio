@@ -1,0 +1,194 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "projects": "Proyectos",
+    "blog": "Blog",
+    "contact": "Contacto"
+  },
+  "home": {
+    "title": "Desarrollador web",
+    "description": "Creo sitios web cuidados al detalle, con herramientas que he construido yo mismo. En varios idiomas.",
+    "about_title": "Cómo trabajo",
+    "about": "Soy Joselmy Díaz. Lo que me distingue es que no parto de una plantilla: tengo mi propio lenguaje de programación y mi propio sistema de interfaces, y con ellos hago los sitios. También uso Claude, una inteligencia artificial, como ayudante. El diseño, las decisiones y la revisión final son mías.",
+    "skills_title": "También trabajo con",
+    "skills": "Otras tecnologías y herramientas que uso en mis proyectos.",
+    "hello": "Disponible para nuevos proyectos",
+    "see": "Ver proyectos",
+    "talk": "Hablemos",
+    "tools": "Herramientas con las que trabajo",
+    "values": [
+      {
+        "icon": "wrench",
+        "title": "Herramientas propias",
+        "text": "Conozco por dentro lo que uso, así que puedo adaptarlo a lo que tu proyecto necesita."
+      },
+      {
+        "icon": "image",
+        "title": "Calidad visual",
+        "text": "Cuido los colores, los espacios, las animaciones y cómo se ve en cada pantalla."
+      },
+      {
+        "icon": "bolt",
+        "title": "Claude como ayudante",
+        "text": "Me apoyo en la IA para avanzar más rápido y dedicar más tiempo al resultado."
+      }
+    ],
+    "featured": "Proyectos destacados",
+    "all_projects": "Todos los proyectos",
+    "posts": "Del blog",
+    "all_posts": "Todos los artículos",
+    "services_title": "Servicios y precios",
+    "services": "Dos opciones con el precio claro, en dólares estadounidenses. Las dos incluyen versión en varios idiomas.",
+    "own_title": "Mis herramientas",
+    "own": "Las he creado yo y con ellas hago mi trabajo. Esta misma página está hecha con Kintsugi y Trama.",
+    "own_tools": [
+      {
+        "icon": "code",
+        "title": "Kintsugi",
+        "text": "Un lenguaje de programación con su propia máquina virtual, para programas de escritorio y para la web."
+      },
+      {
+        "icon": "panel",
+        "title": "Trama",
+        "text": "El sistema con el que diseño las interfaces, para el escritorio y para el navegador."
+      },
+      {
+        "icon": "globe",
+        "title": "Kintsugi en la web",
+        "text": "Lleva los programas de Kintsugi al navegador, con su propio servidor."
+      },
+      {
+        "icon": "star",
+        "title": "Karakuri",
+        "text": "Un motor de juegos 2D, para el escritorio y para el navegador."
+      }
+    ]
+  },
+  "projects": {
+    "title": "Mis Proyectos",
+    "text": "Sitios web hechos con mis propias herramientas",
+    "featured": "Proyectos destacados",
+    "others": "Otros proyectos",
+    "code": "Ver código",
+    "demo": "Visitar el sitio"
+  },
+  "call": {
+    "title": "¿Hacemos tu sitio web?",
+    "text": "Cuéntame qué necesitas y te digo cuál de las dos opciones te conviene.",
+    "button": "Hablemos"
+  },
+  "blog": {
+    "title": "Blog",
+    "text": "Artículos de Joselmy Díaz",
+    "read": "Leer",
+    "back": "Todos los artículos",
+    "language": "",
+    "more": "Sigue leyendo",
+    "empty_title": "Próximamente",
+    "empty": "Estoy preparando los primeros artículos."
+  },
+  "contact": {
+    "title": "Contacto",
+    "text": "¿Tienes un proyecto en mente? ¡Hablemos!",
+    "form": "Envíame un mensaje",
+    "name": "Nombre",
+    "name_hint": "Tu nombre completo",
+    "email": "Email",
+    "email_hint": "tu@email.com",
+    "subject": "Asunto",
+    "subject_hint": "¿De qué quieres hablar?",
+    "message": "Mensaje",
+    "message_hint": "Cuéntame sobre tu proyecto...",
+    "send": "Enviar mensaje",
+    "missing": "Rellena los cuatro campos",
+    "data": "Información de contacto",
+    "site": "Sitio web",
+    "available": "Disponibilidad",
+    "available_text": "Actualmente estoy disponible para nuevos proyectos. Respondo a todos los mensajes en un plazo de 24-48 horas.",
+    "available_time": "Tiempo de respuesta: 1-2 días",
+    "services_title": "Servicios"
+  },
+  "electrician": {
+    "title": "Electricista",
+    "description": "Soy Joselmy Díaz, electricista capacitado para trabajar en la ciudad de Nueva York. Ofrezco instalaciones, mantenimiento y reparaciones eléctricas con calidad, seguridad y profesionalismo.",
+    "about_title": "Sobre mí",
+    "about": "Soy un electricista capacitado para trabajar en la ciudad de Nueva York, comprometido con ofrecer un servicio seguro, confiable y de alta calidad. Realizo instalaciones, mantenimiento y reparaciones eléctricas tanto residenciales como comerciales, siempre siguiendo las normas de seguridad y utilizando materiales de calidad. Mi objetivo es brindar soluciones eficientes que se adapten a las necesidades de cada cliente, ofreciendo un trabajo limpio, puntual y profesional.",
+    "skills_title": "Servicios",
+    "place": "Ciudad de Nueva York",
+    "services": [
+      {
+        "icon": "home",
+        "text": "Instalaciones eléctricas"
+      },
+      {
+        "icon": "wrench",
+        "text": "Reparación de fallas"
+      },
+      {
+        "icon": "switch",
+        "text": "Reemplazo de interruptores y tomacorrientes"
+      },
+      {
+        "icon": "bulb",
+        "text": "Iluminación interior y exterior"
+      },
+      {
+        "icon": "panel",
+        "text": "Paneles eléctricos"
+      },
+      {
+        "icon": "fan",
+        "text": "Ventiladores de techo"
+      },
+      {
+        "icon": "shield",
+        "text": "Mantenimiento preventivo"
+      },
+      {
+        "icon": "bolt",
+        "text": "Soluciones para hogares y pequeños negocios"
+      }
+    ]
+  },
+  "missing": {
+    "title": "404",
+    "text": "Esta página no existe",
+    "button": "Volver al inicio"
+  },
+  "footer": {
+    "role": "Desarrollador web",
+    "networks": "Redes sociales",
+    "mail": "Correo electrónico",
+    "rights": "© 2026 Joselmy Díaz. Todos los derechos reservados. Desarrollado por JD Development"
+  },
+  "services": [
+    {
+      "id": "static",
+      "icon": "image",
+      "title": "Sitio web estático",
+      "price": "60",
+      "text": "Para presentar tu negocio, tu trabajo o un evento con una página clara, atractiva y fácil de recorrer.",
+      "button": "Quiero un sitio estático",
+      "points": [
+        "Diseño visual a tu medida",
+        "Adaptado a móvil y ordenador",
+        "Versión en varios idiomas",
+        "Carga rápida"
+      ]
+    },
+    {
+      "id": "dynamic",
+      "icon": "table",
+      "title": "Web dinámica o sistema de gestión",
+      "price": "200",
+      "text": "Para trabajar con datos: clientes, productos, citas o lo que lleve tu negocio.",
+      "button": "Quiero una web dinámica",
+      "points": [
+        "Diseño visual a tu medida",
+        "Adaptado a móvil y ordenador",
+        "Versión en varios idiomas",
+        "Cuentas de usuario y datos guardados"
+      ]
+    }
+  ]
+}

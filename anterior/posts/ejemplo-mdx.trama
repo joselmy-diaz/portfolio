@@ -1,0 +1,118 @@
+<!-- Las etiquetas con mayúscula están en components/article.pz. *Entre asteriscos*, lo destacado. -->
+<Article title="Mi Blog Personal - Ejemplo MDX" text="¡Bienvenido a mi blog! Este es un ejemplo de cómo crear contenido dinámico usando MDX en Next.js." tags="Desarrollo, MDX, Next.js">
+
+  <Part icon="code" title="¿Qué es MDX?">
+    <Lead>MDX es una extensión de Markdown que te permite escribir *JSX* directamente en tus archivos de contenido. Esto significa que puedes:</Lead>
+    <Cards>
+      <Link url="https://nextjs.org/docs">Documentación de Next.js</Link>
+      <Link url="https://mdxjs.com/">Guía de MDX</Link>
+      <Link url="https://www.typescriptlang.org/docs/">TypeScript Handbook</Link>
+    </Cards>
+  </Part>
+
+  <Part icon="image" title="Galería de imágenes">
+    <P>Aquí tienes algunos ejemplos de cómo se ven las imágenes con nuestro componente personalizado:</P>
+    <Logo src="assets/blog/ejemplo-1.svg" title="Logo oficial de React - Biblioteca de JavaScript"/>
+    <P>Esta es una imagen con efecto hover y estilos personalizados. El componente incluye:</P>
+    <Bullets>
+      <Bullet>*Borde y sombra* para mejor presentación</Bullet>
+      <Bullet>*Efectos hover* interactivos</Bullet>
+      <Bullet>*Texto descriptivo* automático</Bullet>
+      <Bullet>*Diseño responsive* para móviles</Bullet>
+    </Bullets>
+    <Logo src="assets/blog/ejemplo-2.svg" title="Framework Next.js para React"/>
+  </Part>
+
+  <Part icon="table" title="Tabla de comparación de tecnologías">
+    <Table>
+      <Line head="true" cells="Lugar | Provincia | Tipo de atracción | Acceso"/>
+      <Line cells="Río Cola de Pato | Espaillat | Río / Ecoturismo | Difícil"/>
+      <Line cells="Playa Rincón | Samaná | Playa | Medio"/>
+      <Line cells="Pico Duarte | La Vega | Montaña / Aventura | Difícil"/>
+    </Table>
+  </Part>
+
+  <Part icon="sliders" title="Características del componente de imagen">
+    <P>Nuestro componente personalizado para imágenes incluye:</P>
+    <Step number="1" title="Optimización automática">con Next.js Image</Step>
+    <Step number="2" title="Efectos visuales">con hover y sombras</Step>
+    <Step number="3" title="Responsive design">para todos los dispositivos</Step>
+    <Step number="4" title="Texto descriptivo">automático desde alt y title</Step>
+    <Step number="5" title="Estilo consistente">con el tema del blog</Step>
+    <Bullets>
+      <Bullet>Usar toda la sintaxis de Markdown</Bullet>
+      <Bullet>Incluir componentes de React</Bullet>
+      <Bullet>Crear contenido interactivo</Bullet>
+      <Bullet>Mantener la simplicidad de escritura</Bullet>
+    </Bullets>
+  </Part>
+
+  <Part icon="code" title="Ejemplo de código">
+    <P>Aquí tienes un ejemplo de JavaScript:</P>
+    <Code title="JavaScript" text="// Función para saludar
+function saludar(nombre) {
+  return `¡Hola, ${nombre}! Bienvenido a mi blog.`
+}
+
+// Usando la función
+const mensaje = saludar('Visitante')
+console.log(mensaje)"/>
+    <P>Y aquí un ejemplo de CSS:</P>
+    <Code title="CSS" text=".mi-componente {
+  background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  border-radius: 10px;
+  color: white;
+  text-align: center;
+}
+
+.mi-componente:hover {
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+}"/>
+  </Part>
+
+  <Part icon="bolt" title="Lista de tecnologías que uso">
+    <Sub>Frontend</Sub>
+    <Cards columns="2">
+      <Fact title="React">Biblioteca de JavaScript para interfaces de usuario</Fact>
+      <Fact title="Next.js">Framework de React para producción</Fact>
+      <Fact title="TypeScript">JavaScript con tipos estáticos</Fact>
+      <Fact title="Tailwind CSS">Framework de CSS utilitario</Fact>
+    </Cards>
+    <Sub>Backend</Sub>
+    <Cards columns="2">
+      <Fact title="Node.js">Entorno de ejecución de JavaScript</Fact>
+      <Fact title="Express">Framework web para Node.js</Fact>
+      <Fact title="MongoDB">Base de datos NoSQL</Fact>
+      <Fact title="PostgreSQL">Base de datos relacional</Fact>
+    </Cards>
+  </Part>
+
+  <Part icon="check" title="Lista de tareas pendientes">
+    <Bullets>
+      <Bullet>Configurar MDX en Next.js</Bullet>
+      <Bullet>Crear componentes personalizados</Bullet>
+      <Bullet>Escribir contenido de ejemplo</Bullet>
+      <Bullet icon="circle">Agregar sistema de comentarios</Bullet>
+      <Bullet icon="circle">Implementar búsqueda</Bullet>
+      <Bullet icon="circle">Optimizar SEO</Bullet>
+    </Bullets>
+  </Part>
+
+  <Part icon="quote" title="Cita importante">
+    <Quote author="Cory House">El código es como el humor. Cuando tienes que explicarlo, es malo.</Quote>
+  </Part>
+
+  <Part icon="globe" title="Enlaces útiles">
+    <Cards columns="2">
+      <Link url="https://github.com">Mi GitHub</Link>
+      <Link url="https://nextjs.org/docs">Documentación de Next.js</Link>
+      <Link url="https://mdxjs.com/">Guía de MDX</Link>
+      <Link url="https://www.typescriptlang.org/docs/">TypeScript Handbook</Link>
+    </Cards>
+    <P>¡Gracias por leer! Este es solo un ejemplo de lo que puedes hacer con MDX. Las posibilidades son infinitas cuando combinas Markdown con React.</P>
+  </Part>
+
+  <Closing>*¿Te gustó este post?* Déjame saber en los comentarios qué te parece y qué otros temas te gustaría que cubriera.</Closing>
+</Article>

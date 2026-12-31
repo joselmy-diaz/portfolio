@@ -1,0 +1,141 @@
+// El portafolio de Joselmy Díaz, en español y en inglés.
+//   kintsugictl main.pz                   en una ventana
+//   kintsugictl web main.pz --open        en el navegador
+//   ./export.sh                           la carpeta para subir al servidor
+// Direcciones: #/es, #/es/projects, #/es/blog, #/es/blog/NOMBRE, #/es/contact y #/es/electrician (y con en).
+!# app
+!# import "trama"
+!# import "./components/ui.pz" in ui
+!# import "./pages/home.pz" in home
+!# import "./pages/projects.pz" in projects
+!# import "./pages/blog.pz" in blog
+!# import "./pages/contact.pz" in contact
+!# import "./pages/electrician.pz" in electrician
+!# charget "./languages/es.json" in spanish
+!# charget "./languages/en.json" in english
+!# charget "./data/projects.json" in project_list
+!# charget "./data/posts.json" in post_list
+
+const PAGES = ["home", "projects", "blog", "contact"];
+const LANGUAGES = ["es", "en"];
+const TEXTS = {es: spanish, en: english};   // los textos: un archivo por idioma en languages/
+
+var angle = 0;
+var bar_hidden = false;   // la barra de arriba, escondida al bajar
+var page = {width: 1280, height: 860};   // lo que mide la ventana: el fondo la llena entera
+
+// Lo que dice la dirección: el idioma (inglés si no lo dice), la página y, en el blog, el artículo.
+function place() {
+    var parts = trama.route().parts;
+    return {language: parts.at(0) == "es" ? "es" : "en", page: parts[1] ?? "home", post: parts[2] ?? ""};
+}
+
+function open_page(language, page) { trama.go(page == "home" ? [language] : [language, page]); }
+
+// El mismo sitio en el otro idioma.
+function change_language(language) { trama.go([language].concat(trama.route().parts.slice(1))); }
+
+// La barra se va al bajar y vuelve al subir (dy es positivo hacia arriba).
+function turn_wheel(e) {
+    if (e.dy == 0) { return; }
+    var down = e.dy < 0;
+    if (down != bar_hidden) { bar_hidden = down; }
+}
+
+// Sin absolute: en una ventana no seguiría a la barra cuando se esconde.
+function Languages({at}) {
+    return <row w-auto h-auto p-1 gap-1 border rounded-full>
+        {LANGUAGES.map(l => <text id={"language-" + l} px-3 py-1 text-xs font-semibold rounded-full cursor-pointer transition
+            background={l == at.language ? "secondary" : "transparent"} color={l == at.language ? "text" : "muted"} onClick={() => change_language(l)}>{l.toUpperCase()}</text>)}
+    </row>;
+}
+
+// Una píldora flotante. En un móvil, los enlaces bajan a una segunda fila.
+// hidden: fuera de la ventana, por arriba. Flota sobre la página, que deja su alto libre (pt- en el scroll).
+function Navbar({at, t, hidden}) {
+    var narrow = page.width < 768;   // como md:
+    return <row as="nav" absolute top-0 left-0 w-full transition duration-300 translate-y={hidden ? -160 : 0} h-auto px-4 pt-4 pb-2 justify-center z-50>
+        <column h-auto max-w-[1100] px-4 py-2 gap-1 items-center bg-surface/90 border rounded-3xl shadow-xl md:flex-row>
+            <row h-12 items-center justify-between md:w-[190]>
+                <row id="home" w-auto h-auto gap-3 items-center cursor-pointer onClick={() => open_page(at.language, "home")}>
+                    <image src="assets/logo.svg" width={36} height={35}/>
+                    <text font-semibold>Joselmy Díaz</text>
+                </row>
+                {narrow && <Languages at={at}/>}
+            </row>
+            <row h-10 md:h-12 gap-1 items-center justify-center>
+                {PAGES.map(p => <text id={"go-" + p} px-3 md:px-4 py-2 text-sm rounded-full cursor-pointer transition
+                    background={p == at.page ? "primary/20" : "transparent"} color={p == at.page ? "primary" : "text"} hover:text-primary
+                    onClick={() => open_page(at.language, p)}>{t.nav[p]}</text>)}
+            </row>
+            {!narrow && <row h-12 w-[190] items-center justify-end><Languages at={at}/></row>}
+        </column>
+    </row>;
+}
+
+function Missing({at, t}) {
+    return <ui.Page>
+        <ui.Title title={t.missing.title} text={t.missing.text}/>
+        <row h-auto justify-center><ui.Button name={t.missing.button} main onClick={() => open_page(at.language, "home")}/></row>
+    </ui.Page>;
+}
+
+function View({at, t}) {
+    var language = at.language;
+    switch (at.page) {
+        case "home": return <home.Home t={t} language={language} projects={project_list} posts={post_list} angle={angle}/>;
+        case "projects": return <projects.Projects t={t} language={language} projects={project_list}/>;
+        case "contact": return <contact.Contact t={t} language={language}/>;
+        case "electrician": return <electrician.Electrician t={t} language={language}/>;
+        case "blog":
+            if (at.post == "") { return <blog.Blog t={t} language={language} posts={post_list}/>; }
+            if (post_list.find(p => p.id == at.post)) { return <blog.Post t={t} language={language} posts={post_list} name={at.post}/>; }
+    }
+    return <Missing at={at} t={t}/>;
+}
+
+function Footer({at, t}) {
+    return <column as="footer" h-auto px-6 pt-10 pb-6 gap-8 items-center bg-surface/70>
+        <row h-auto justify-center><column h-auto max-w-[1100] gap-8 items-center justify-between md:flex-row>
+            <row w-auto h-auto gap-4 items-center>
+                <image src="assets/logo.svg" width={48} height={47}/>
+                <column w-auto h-auto gap-1><text font-semibold>Joselmy Díaz</text><text text-sm text-muted>{t.footer.role}</text></column>
+            </row>
+            <column w-auto h-auto gap-3 items-center>
+                <text as="h3" font-semibold text-primary>{t.footer.networks}</text>
+                <row w-auto h-auto gap-5>
+                    <text text-sm href="https://github.com/joselmy-diaz" hover:text-accent transition>GitHub</text>
+                    <text text-sm href="https://www.linkedin.com/in/joselmy-diaz-69808529b/" hover:text-accent transition>LinkedIn</text>
+                    <text text-sm href="mailto:joselmydiaz31@gmail.com" hover:text-accent transition>{t.footer.mail}</text>
+                </row>
+            </column>
+            <column w-auto h-auto gap-3 items-center>
+                <text href="tel:+19295344562" font-semibold hover:text-accent transition>+1 (929) 534-4562</text>
+                <text id="electrician" text-sm text-accent cursor-pointer hover:text-primary transition onClick={() => open_page(at.language, "electrician")}>{t.electrician.title}</text>
+            </column>
+        </column></row>
+        <text w-full text-xs text-center text-muted>{t.footer.rights}</text>
+    </column>;
+}
+
+function App() {
+    var at = place(), t = TEXTS[at.language];
+    return <ui p-0 gap-0>
+        <column absolute inset-0 z-0 bg-[#0b0a12]><image src="assets/background.jpg" absolute top-0 left-0 width={page.width} height={page.height} fit="cover"/></column>
+        <column absolute inset-0 z-10 gap-0 clip onwheel={turn_wheel}>
+            <Navbar at={at} t={t} hidden={bar_hidden}/>
+            <scroll id={"page-" + trama.route().path} p-0 pt-[142] md:pt-[90] gap-24>
+                <View at={at} t={t}/>
+                <Footer at={at} t={t}/>
+            </scroll>
+        </column>
+    </ui>;
+}
+
+// En cada fotograma: el tamaño del fondo y, solo en la portada, los iconos (una vuelta cada 24 segundos).
+function frame(f) {
+    if (f.width != page.width || f.height != page.height) { page = {width: f.width, height: f.height}; }
+    if (place().page == "home") { angle = now() * 2 * math.pi() / 24; }
+}
+
+trama.window(App, {title: "Joselmy Díaz - Developer Portfolio", width: 1280, height: 860, theme: "theme.conf", route: "/en", onroute: r => { bar_hidden = false; }, onframe: frame, max_fps: 60});

@@ -1,0 +1,37 @@
+// El trabajo de electricista.
+!# import "trama"
+!# import "../components/ui.pz" in ui
+!# export Electrician
+
+function Electrician({t, language}) {
+    var e = t.electrician;
+    return <ui.Page>
+        <column as="section" h-auto gap-14 items-center justify-between lg:flex-row>
+            <column h-auto max-w-[620] gap-6 enter-slide-up>
+                <row w-auto h-auto px-4 py-2 gap-2 items-center bg-warning/10 border border-warning/35 rounded-full>
+                    <image src="assets/ui/bolt.svg" width={16} height={16}/><text text-sm text-warning>{e.place}</text>
+                </row>
+                <column h-auto gap-1>
+                    <text as="p" text-2xl font-semibold text-primary>Joselmy Díaz</text>
+                    <text as="h1" w-full text-5xl md:text-7xl font-bold>{e.title}</text>
+                </column>
+                <text as="p" w-full text-xl text-muted>{e.description}</text>
+                <ui.Button id="talk" name={t.home.talk} main onClick={() => trama.go([language, "contact"])}/>
+            </column>
+            <column w-[300] h-[300] center bg-surface border border-warning/50 rounded-full shadow-2xl shadow-warning/40>
+                <image src="assets/ui/bulb.svg" width={150} height={150} animate-float duration-4000/>
+            </column>
+        </column>
+        <column as="section" h-auto gap-6>
+            <ui.Heading title={e.about_title}/>
+            <text as="p" w-full text-lg text-muted>{e.about}</text>
+        </column>
+        <column as="section" h-auto gap-8>
+            <ui.Heading title={e.skills_title}/>
+            <grid h-auto gap-5 columns="1" sm:columns="2" lg:columns="4">
+                {e.services.map(s => <ui.Card><ui.Icon name={s.icon}/><text w-full font-semibold>{s.text}</text></ui.Card>)}
+            </grid>
+        </column>
+        <ui.Call t={t.call} language={language}/>
+    </ui.Page>;
+}

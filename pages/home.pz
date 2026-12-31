@@ -1,0 +1,127 @@
+// La portada.
+!# import "trama"
+!# import "../components/ui.pz" in ui
+!# import "./contact.pz" in contact
+!# export Home
+
+const TOOLS = [
+    {name: "C++", icon: "assets/icons/cpp.svg"}, {name: "GitHub", icon: "assets/icons/github.svg"},
+    {name: "Bash", icon: "assets/icons/bash.svg"}, {name: "JavaScript", icon: "assets/icons/javascript.svg"},
+    {name: "Git", icon: "assets/icons/git.svg"}, {name: "Arch Linux", icon: "assets/icons/arch-linux.svg"},
+    {name: "Python", icon: "assets/icons/python.svg"},
+];
+const SIZE = 340;   // el lado del cuadro de los iconos: cabe en un móvil
+const TILE = 58;
+
+// El logo, con los iconos dando vueltas por el anillo.
+function Orbit({angle}) {
+    var middle = SIZE / 2, radius = middle - TILE / 2;
+    return <column w-[340] h-[340]>
+        <column absolute top-[29] left-[29] w-[282] h-[282] border border-primary/40 rounded-full/>
+        <column absolute top-[80] left-[80] w-[180] h-[180] center bg-surface border border-primary/60 rounded-full shadow-2xl shadow-primary/60>
+            <image src="assets/logo.svg" width={104} height={101} animate-float duration-4000/>
+        </column>
+        {TOOLS.map((tool, i) => {
+            var a = angle + 2 * math.pi() * i / TOOLS.length;
+            return <row id={"tool" + i} absolute width={TILE} height={TILE} center bg-surface border rounded-2xl shadow-lg
+                left={math.round(middle + radius * math.cos(a) - TILE / 2)} top={math.round(middle + radius * math.sin(a) - TILE / 2)}>
+                <image src={tool.icon} width={36} height={36}/>
+            </row>;
+        })}
+    </column>;
+}
+
+function Hero({t, language, angle}) {
+    return <column as="section" h-auto gap-14 items-center justify-between lg:flex-row>
+        <column h-auto max-w-[620] gap-6 enter-slide-up>
+            <row w-auto h-auto px-4 py-2 gap-3 items-center bg-success/10 border border-success/35 rounded-full>
+                <rect size-2 bg-success rounded-full animate-pulse/>
+                <text text-sm text-success>{t.home.hello}</text>
+            </row>
+            <column h-auto gap-1>
+                <text as="p" text-2xl font-semibold text-primary>Joselmy Díaz</text>
+                <text as="h1" w-full text-5xl md:text-7xl font-bold>{t.home.title}</text>
+            </column>
+            <text as="p" w-full text-xl text-muted>{t.home.description}</text>
+            <row h-auto gap-3>
+                <ui.Button id="see" name={t.home.see} main onClick={() => trama.go([language, "projects"])}/>
+                <ui.Button id="talk" name={t.home.talk} onClick={() => trama.go([language, "contact"])}/>
+            </row>
+            <row h-auto gap-3>
+                <ui.Button icon="assets/icons/github.svg" name="GitHub" url="https://github.com/joselmy-diaz"/>
+                <ui.Button icon="assets/icons/linkedin.svg" name="LinkedIn" url="https://www.linkedin.com/in/joselmy-diaz-69808529b/"/>
+            </row>
+        </column>
+        <Orbit angle={angle}/>
+    </column>;
+}
+
+// Un servicio con su precio. El botón abre el contacto con el asunto escrito.
+function Service({s, language, main}) {
+    return <ui.Card p-8 gap-5 border-primary/60={main}>
+        <row h-auto gap-4 items-center>
+            <ui.Icon name={s.icon}/>
+            <text as="h3" w-full text-xl font-semibold>{s.title}</text>
+        </row>
+        <row h-auto gap-2 items-end>
+            <text text-6xl font-bold text-primary>{"$" + s.price}</text>
+            <text pb-2 text-muted>USD</text>
+        </row>
+        <text as="p" w-full text-muted>{s.text}</text>
+        <column h-auto gap-3>
+            {s.points.map(p => <row h-auto gap-3 items-center><image src="assets/ui/check.svg" width={18} height={18}/><text w-full>{p}</text></row>)}
+        </column>
+        <row h-auto pt-2><ui.Button id={"ask-" + s.id} name={s.button} main={main} onClick={() => contact.ask(language, s.title)}/></row>
+    </ui.Card>;
+}
+
+function Home({t, language, projects, posts, angle}) {
+    return <ui.Page>
+        <Hero t={t} language={language} angle={angle}/>
+        <column as="section" h-auto gap-8>
+            <ui.Heading title={t.home.services_title}/>
+            <text as="p" w-full text-lg text-muted>{t.home.services}</text>
+            <grid h-auto gap-5 columns="1" md:columns="2">{t.services.map((s, i) => <Service s={s} language={language} main={i == 0}/>)}</grid>
+        </column>
+        <column as="section" h-auto gap-8>
+            <ui.Heading title={t.home.about_title}/>
+            <text as="p" w-full text-lg text-muted>{t.home.about}</text>
+            <grid h-auto gap-5 columns="1" md:columns="3">
+                {t.home.values.map(v => <ui.Card>
+                    <ui.Icon name={v.icon}/>
+                    <text as="h3" text-xl font-semibold>{v.title}</text>
+                    <text as="p" w-full text-muted>{v.text}</text>
+                </ui.Card>)}
+            </grid>
+        </column>
+        <column as="section" h-auto gap-8>
+            <ui.Heading title={t.home.own_title}/>
+            <text as="p" w-full text-lg text-muted>{t.home.own}</text>
+            <grid h-auto gap-5 columns="1" md:columns="2">
+                {t.home.own_tools.map(tool => <ui.Card>
+                    <row h-auto gap-4 items-center><ui.Icon name={tool.icon}/><text as="h3" w-full text-xl font-semibold>{tool.title}</text></row>
+                    <text as="p" w-full text-muted>{tool.text}</text>
+                </ui.Card>)}
+            </grid>
+        </column>
+        <column as="section" h-auto gap-8>
+            <ui.Heading title={t.home.skills_title}/>
+            <text as="p" w-full text-lg text-muted>{t.home.skills}</text>
+            <grid h-auto gap-4 columns="2" md:columns="4" lg:columns="7">
+                {TOOLS.map(tool => <column h-auto py-5 px-2 gap-3 items-center bg-surface/85 border rounded-2xl hover:border-primary hover:-translate-y-1 transition>
+                    <image src={tool.icon} width={44} height={44}/>
+                    <text text-sm>{tool.name}</text>
+                </column>)}
+            </grid>
+        </column>
+        <column as="section" h-auto gap-8>
+            <ui.Heading title={t.home.featured} more={t.home.all_projects} onClick={() => trama.go([language, "projects"])}/>
+            {projects.filter(p => p.featured).map(p => <ui.Project p={p} language={language} t={t.projects}/>)}
+        </column>
+        {posts.length > 0 && <column as="section" h-auto gap-8>
+            <ui.Heading title={t.home.posts} more={t.home.all_posts} onClick={() => trama.go([language, "blog"])}/>
+            <grid h-auto gap-5 columns="1" md:columns="2">{posts.map(p => <ui.PostCard post={p} language={language} read={t.blog.read}/>)}</grid>
+        </column>}
+        <ui.Call t={t.call} language={language}/>
+    </ui.Page>;
+}

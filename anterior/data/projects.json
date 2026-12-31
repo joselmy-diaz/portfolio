@@ -1,0 +1,80 @@
+[
+  {
+    "icon": "code",
+    "featured": true,
+    "technologies": [
+      "Kintsugi",
+      "Trama"
+    ],
+    "github": "https://github.com/joselmy/portfolio",
+    "demo": "https://joselmy.com",
+    "es": {
+      "title": "Portfolio Personal",
+      "text": "Esta página: hecha con Kintsugi y Trama, mis propias herramientas, en español y en inglés."
+    },
+    "en": {
+      "title": "Personal Portfolio",
+      "text": "This page: built with Kintsugi and Trama, my own tools, in Spanish and English."
+    }
+  },
+  {
+    "icon": "mountain",
+    "featured": true,
+    "technologies": [
+      "React",
+      "HTML5",
+      "CSS3",
+      "JavaScript"
+    ],
+    "github": "https://github.com/joselmy/rio-cola-pato",
+    "demo": "https://rio-cola-pato.vercel.app",
+    "es": {
+      "title": "Río Cola de Pato",
+      "text": "Sitio web informativo sobre el destino turístico natural dominicano, enfocado en ecoturismo sostenible."
+    },
+    "en": {
+      "title": "Río Cola de Pato",
+      "text": "An informative website about this natural destination in the Dominican Republic, focused on sustainable ecotourism."
+    }
+  },
+  {
+    "icon": "users",
+    "featured": false,
+    "technologies": [
+      "Socket.IO",
+      "Node.js",
+      "Express",
+      "React"
+    ],
+    "github": "https://github.com/joselmy/realtime-chat",
+    "demo": "https://chat.joselmy.com",
+    "es": {
+      "title": "Sistema de Chat en Tiempo Real",
+      "text": "Aplicación de chat con Socket.IO que permite comunicación en tiempo real entre múltiples usuarios."
+    },
+    "en": {
+      "title": "Real-Time Chat System",
+      "text": "A chat application with Socket.IO for real-time communication between several users."
+    }
+  },
+  {
+    "icon": "table",
+    "featured": false,
+    "technologies": [
+      "React",
+      "Chart.js",
+      "TypeScript",
+      "API REST"
+    ],
+    "github": "https://github.com/joselmy/analytics-dashboard",
+    "demo": "https://dashboard.joselmy.com",
+    "es": {
+      "title": "Dashboard de Análisis",
+      "text": "Panel de control con gráficos interactivos para visualización de datos y métricas en tiempo real."
+    },
+    "en": {
+      "title": "Analytics Dashboard",
+      "text": "A dashboard with interactive charts to view data and metrics in real time."
+    }
+  }
+]

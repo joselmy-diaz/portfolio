@@ -1,0 +1,92 @@
+// Las piezas que usan todas las páginas.
+!# import "trama"
+!# export Page, Title, Card, Button, Icon, Tags, Heading, Project, PostCard, Call
+
+// El ancho de lectura, en el centro.
+function Page({width = 1100, children}) {
+    return <row h-full px-5 pt-14 justify-center>
+        <column as="main" h-auto max-width={width} gap-24>{children}</column>
+    </row>;
+}
+
+// La cabecera de una página.
+function Title({title, text}) {
+    return <column h-auto pt-6 gap-4 items-center enter-slide-up>
+        <text as="h1" w-full text-5xl md:text-6xl font-bold text-center>{title}</text>
+        <row w-16 h-1 bg-primary rounded-full/>
+        <text as="p" w-full text-xl text-center text-muted>{text}</text>
+    </column>;
+}
+
+// El título de una sección, con un enlace a la derecha si lo hay.
+function Heading({title, more, onClick}) {
+    return <row h-auto gap-4 items-center justify-between>
+        <text as="h2" w-full text-3xl md:text-4xl font-bold>{title}</text>
+        {more && <text w-auto text-accent cursor-pointer hover:text-primary transition onClick={onClick}>{more + " →"}</text>}
+    </row>;
+}
+
+function Card(props) {
+    return <column h-auto p-6 gap-4 bg-surface/85 border rounded-3xl hover:border-primary/70 hover:-translate-y-1 transition {...props}/>;
+}
+
+function Icon({name, size = 48}) {
+    return <row width={size} height={size} center bg-secondary border rounded-2xl>
+        <image src={"assets/ui/" + name + ".svg"} width={size / 2} height={size / 2}/>
+    </row>;
+}
+
+// main: el botón principal de la página. Con url es un enlace; con onClick, una acción.
+function Button({id, icon, name, url, main = false, onClick}) {
+    var look = "w-auto h-auto px-5 py-3 gap-2 items-center rounded-full border cursor-pointer hover:-translate-y-1 transition "
+        + (main ? "bg-primary border-primary shadow-lg shadow-primary/50" : "bg-surface/80 hover:border-primary");
+    var inside = <>{icon && <image src={icon} width={20} height={20}/>}<text font-semibold color={main ? "canvas" : "text"}>{name}</text></>;
+    if (url) { return <row id={id} class={look} href={url}>{inside}</row>; }
+    return <row id={id} class={look} onClick={onClick}>{inside}</row>;
+}
+
+function Tags({list}) {
+    return <grid h-auto gap-2 columns="2" lg:columns="4">{list.map(t => <text w-full px-2 py-1 text-xs text-center text-accent bg-accent/10 border border-accent/25 rounded-full>{t}</text>)}</grid>;
+}
+
+// Un proyecto. La captura (cover) va a la izquierda y, en un móvil, arriba.
+function Project({p, language, t}) {
+    var words = p[language];
+    return <Card id={"project-" + p.id} p-4 gap-2 lg:flex-row lg:items-center>
+        {p.cover && <row w-auto h-auto clip rounded-2xl><image src={p.cover} fit="cover" width={318} height={179} sm:width={568} sm:height={320} md:width={696} md:height={392} lg:width={520} lg:height={293}/></row>}
+        <column h-auto p-3 lg:p-6 gap-4>
+            <row h-auto gap-4 items-center>
+                <Icon name={p.icon}/>
+                <text as="h3" w-full text-xl font-semibold>{words.title}</text>
+            </row>
+            <text as="p" w-full text-muted>{words.text}</text>
+            <Tags list={p.technologies}/>
+            <row h-auto pt-2 gap-3>
+                {words.demo && <Button name={t.demo} url={words.demo} main/>}
+                {p.github && <Button name={t.code} url={p.github}/>}
+            </row>
+        </column>
+    </Card>;
+}
+
+// wide: ocupa todo el ancho de un artículo.
+function PostCard({post, language, read, wide = false}) {
+    return <Card id={"post-" + post.id} p-0 gap-0 clip cursor-pointer onClick={() => trama.go([language, "blog", post.id])}>
+        {post.cover != "" ? <row h-[190] clip><image src={post.cover} fit="cover" height={190} width={350} sm:width={600} md:width={wide ? 860 : 540}/></row>
+                          : <row h-[190] center bg-secondary><image src="assets/ui/code.svg" width={90} height={90}/></row>}
+        <column h-auto p-6 gap-3>
+            <text as="h3" w-full text-xl font-semibold>{post.title}</text>
+            <text as="p" w-full text-muted>{post.text}</text>
+            <text text-accent font-semibold>{read + " →"}</text>
+        </column>
+    </Card>;
+}
+
+// La invitación a escribir, al final de las páginas.
+function Call({t, language}) {
+    return <column as="section" h-auto p-10 gap-5 items-center bg-primary/10 border border-primary/35 rounded-3xl>
+        <text as="h2" w-full text-3xl font-bold text-center>{t.title}</text>
+        <text as="p" w-full text-center text-muted>{t.text}</text>
+        <Button id="call" name={t.button} main onClick={() => trama.go([language, "contact"])}/>
+    </column>;
+}

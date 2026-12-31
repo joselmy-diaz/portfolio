@@ -1,0 +1,21 @@
+// Los proyectos: se cambian en data/projects.json.
+!# import "trama"
+!# import "../components/ui.pz" in ui
+!# export Projects
+
+function List({title, list, language, t}) {
+    if (list.length == 0) { return null; }
+    return <column as="section" h-auto gap-6>
+        <ui.Heading title={title}/>
+        {list.map(p => <ui.Project p={p} language={language} t={t}/>)}
+    </column>;
+}
+
+function Projects({t, language, projects}) {
+    return <ui.Page>
+        <ui.Title title={t.projects.title} text={t.projects.text}/>
+        <List title={t.projects.featured} list={projects.filter(p => p.featured)} language={language} t={t.projects}/>
+        <List title={t.projects.others} list={projects.filter(p => !p.featured)} language={language} t={t.projects}/>
+        <ui.Call t={t.call} language={language}/>
+    </ui.Page>;
+}

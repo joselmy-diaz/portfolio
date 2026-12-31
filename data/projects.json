@@ -1,0 +1,23 @@
+[
+  {
+    "id": "sarod",
+    "icon": "table",
+    "featured": true,
+    "technologies": [
+      "Kintsugi",
+      "Trama"
+    ],
+    "cover": "assets/projects/sarod.jpg",
+    "github": "",
+    "es": {
+      "title": "SAROD · Santa Rodríguez, CPA",
+      "text": "Sitio web de una contadora pública autorizada: presenta sus servicios y lleva a WhatsApp para contactar. En varios idiomas.",
+      "demo": "https://santa.jdev.do/#/es"
+    },
+    "en": {
+      "title": "SAROD · Santa Rodríguez, CPA",
+      "text": "Website of a certified public accountant: it presents the services and leads to WhatsApp to get in touch. In several languages.",
+      "demo": "https://santa.jdev.do/#/en"
+    }
+  }
+]

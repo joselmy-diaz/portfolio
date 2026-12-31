@@ -1,0 +1,24 @@
+[
+  {
+    "id": "rio_cola_de_pato",
+    "title": "Río Cola de Pato",
+    "text": "Un paraíso escondido con potencial turístico inigualable",
+    "cover": "assets/blog/rio-1.jpg",
+    "tags": [
+      "Naturaleza",
+      "Ecoturismo",
+      "República Dominicana"
+    ]
+  },
+  {
+    "id": "ejemplo-mdx",
+    "title": "Mi Blog Personal - Ejemplo MDX",
+    "text": "Un ejemplo de cómo crear contenido dinámico usando MDX en Next.js",
+    "cover": "",
+    "tags": [
+      "Desarrollo",
+      "MDX",
+      "Next.js"
+    ]
+  }
+]

@@ -1,0 +1,4 @@
+// Lo que comparte la carpeta: el nombre, el icono y lo que la app abre al ejecutarse.
+!# name "Joselmy Díaz"
+!# icon "./assets/app_icon.png"
+!# files "./assets", "./theme.conf"
